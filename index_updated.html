@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%;font-family:Georgia,"Times New Roman",serif}
+body{background:#160817;color:#fff;overflow-x:hidden}
+.page{display:none;min-height:100vh;position:relative;overflow:hidden;text-align:center;padding:28px 16px}
+.page.active{display:flex;align-items:center;justify-content:center}
+.dark{background:
+ radial-gradient(circle at 15% 15%,rgba(255,48,130,.25),transparent 28%),
+ radial-gradient(circle at 85% 25%,rgba(150,70,255,.22),transparent 30%),
+ linear-gradient(135deg,#100619,#2b0a31 50%,#100619)}
+.dark:before{content:"";position:absolute;inset:0;opacity:.35;background-image:
+ radial-gradient(#fff 1px,transparent 1px),radial-gradient(#ff9ecb 1px,transparent 1px);
+ background-size:85px 85px,130px 130px;background-position:10px 20px,40px 50px}
+.pink{background:
+ radial-gradient(circle at 20% 20%,#fff 0 2px,transparent 3px),
+ linear-gradient(135deg,#ffe0ee,#ffc2dc 45%,#ffd9e9)}
+.cream{background:linear-gradient(135deg,#fff8f0,#ffeef5,#fff8f0);color:#40152e}
+.card{position:relative;z-index:2;width:min(94vw,760px);padding:35px 22px;border-radius:28px}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+ box-shadow:0 20px 70px rgba(0,0,0,.35);backdrop-filter:blur(9px)}
+h1{font-size:clamp(42px,9vw,78px);color:#ffb4d8;text-shadow:0 0 25px #ff4d9c;font-style:italic}
+h2{font-size:clamp(30px,6vw,52px);margin-bottom:14px;color:#ff77b7;font-style:italic}
+p{font-size:clamp(16px,3.3vw,21px);line-height:1.7}
+.subtitle{margin:10px auto;color:#ffe5f2}
+.lock{font-size:105px;filter:drop-shadow(0 0 25px #ff5da8);animation:pulse 1.7s infinite}
+button{border:0;border-radius:999px;padding:14px 27px;margin-top:22px;font-size:17px;font-weight:bold;
+ color:#741b4d;background:linear-gradient(135deg,#fff,#ffc6df);box-shadow:0 8px 28px rgba(255,75,155,.35);cursor:pointer}
+button:hover{transform:scale(1.05)}
+.fade{animation:fade .7s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+
+/* Password */
+.passbox{margin:18px auto 0;max-width:330px;padding:16px;border-radius:20px;background:rgba(255,255,255,.08)}
+.passinput{width:100%;padding:12px;border-radius:13px;border:1px solid #ff9bc8;background:#18091f;color:#fff;
+ text-align:center;font-size:21px;letter-spacing:7px}
+.error{color:#ff9bc8;font-size:14px;margin-top:7px;min-height:20px}
+
+/* Balloons */
+.balloontitle{color:#c12a70;font-size:clamp(32px,7vw,54px);font-style:italic;text-shadow:0 2px 8px #fff}
+.balloons{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:30px auto 12px;max-width:700px}
+.balloon{width:125px;height:160px;border-radius:50% 50% 46% 46%;position:relative;display:flex;align-items:center;justify-content:center;
+ cursor:pointer;box-shadow:inset -18px -15px 30px rgba(0,0,0,.13),0 12px 24px rgba(130,30,80,.2);
+ animation:float 2.5s ease-in-out infinite}
+.balloon:before{content:"";position:absolute;top:15px;left:25px;width:30px;height:45px;border-radius:50%;background:rgba(255,255,255,.35);transform:rotate(25deg)}
+.balloon:after{content:"";position:absolute;bottom:-82px;left:50%;height:82px;width:2px;background:#8c5470}
+.balloon span{font-size:14px;line-height:1.3;font-weight:bold;color:#42102e;text-shadow:0 1px 0 rgba(255,255,255,.6);padding:15px;z-index:2}
+.balloon:nth-child(1){background:#ff78ac}.balloon:nth-child(2){background:#61c9ed;animation-delay:.2s}
+.balloon:nth-child(3){background:#a875e8;animation-delay:.4s}.balloon:nth-child(4){background:#ffc84e;animation-delay:.6s}
+.balloon.popped{animation:pop .35s forwards;pointer-events:none}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes pop{to{transform:scale(1.7);opacity:0}}
+.counter{color:#7c2454;font-weight:bold;margin-top:18px}
+
+/* Memories */
+.memcard{width:min(96vw,1000px);position:relative;z-index:2}
+.memtitle{color:#ffc4df;text-shadow:0 0 14px #ff65aa}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.memory{background:#fff;padding:8px 8px 15px;color:#4b2438;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:rotate(-2deg)}
+.memory:nth-child(2){transform:rotate(2deg)}.memory:nth-child(3){transform:rotate(-1deg)}.memory:nth-child(4){transform:rotate(2deg)}
+.memory img{display:block;width:100%;height:300px;object-fit:cover;object-position:center;border-radius:2px}
+.memory .caption{font-size:14px;font-style:italic;padding:9px 3px 0;line-height:1.3}
+@media(max-width:800px){.gallery{grid-template-columns:repeat(2,1fr)}.memory img{height:360px}}
+@media(max-width:500px){.gallery{grid-template-columns:1fr}.memory img{height:auto;max-height:72vh;object-fit:contain;background:#eee}}
+
+/* Letter */
+.letter{width:min(94vw,780px);background:rgba(255,255,255,.72);border:1px solid #ffd1df;border-radius:25px;
+ padding:34px 25px;color:#4a1934;box-shadow:0 20px 60px rgba(130,50,80,.18)}
+.letter h2{color:#d82f76}
+.letter b{color:#d42b70}
+
+/* Final */
+.finalimg{display:none;width:auto;max-width:min(88vw,650px);max-height:58vh;object-fit:contain;margin:20px auto;
+ border:4px solid #fff0f8;border-radius:22px;box-shadow:0 0 45px rgba(255,75,165,.5);background:#130817}
+.opened .finalimg{display:block;animation:fade .8s}
+.special{display:none;color:#ffe2ef;max-width:680px;margin:auto;font-size:clamp(16px,3.2vw,21px)}
+.opened .special{display:block;animation:fade 1s .2s both}
+.finallock{font-size:110px;cursor:pointer;filter:drop-shadow(0 0 24px #ff4f9d);animation:pulse 1.6s infinite}
+.hidden{display:none!important}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section id="p1" class="page dark active">
+<div class="card glass fade">
+  <div class="lock">🔒</div>
+  <h1>Happy Birthday!</h1>
+  <p class="subtitle">To someone very special 💕</p>
+  <p>Wishing you a day that is as amazing, beautiful and wonderful as you are! ✨</p>
+  <p style="margin-top:18px;font-size:15px;color:#e9bfd5">Click the lock and enter the password to open your surprise.</p>
+  <button onclick="showPass('start')">🔐 Open Your Surprise</button>
+  <div id="startBox" class="passbox hidden">
+    <input id="startInput" class="passinput" maxlength="4" inputmode="numeric" type="password" placeholder="PASSWORD"
+      onkeydown="if(event.key==='Enter')unlock('start')">
+    <button onclick="unlock('start')">Unlock 🔓</button>
+    <div id="startErr" class="error"></div>
+  </div>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="p2" class="page pink">
+<div class="card fade">
+  <h2 class="balloontitle">You’re So Special To Me 💖</h2>
+  <p style="color:#74204c">Pop all the balloons and read the little messages inside. 🎈</p>
+  <div class="balloons">
+    <div class="balloon" onclick="pop(this)"><span>You make my<br>life better<br>just by being<br>in it. 💕</span></div>
+    <div class="balloon" onclick="pop(this)"><span>You are the<br>reason behind<br>many of my<br>smiles. 😊</span></div>
+    <div class="balloon" onclick="pop(this)"><span>Your kind<br>heart is<br>truly rare. 💖</span></div>
+    <div class="balloon" onclick="pop(this)"><span>Thank you<br>for always<br>being you. ✨</span></div>
+  </div>
+  <div id="count" class="counter">0 / 4 balloons popped</div>
+  <button id="next2" class="hidden" onclick="go(3)">📸 Our Beautiful Memories</button>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="p3" class="page dark">
+<div class="memcard fade">
+  <h2 class="memtitle">♡ Our Beautiful Memories ♡</h2>
+  <p style="color:#ffd6e9">Little moments that are worth keeping forever. ✨</p>
+  <div class="gallery">
+    <div class="memory"><img src="photo1.jpeg"><div class="caption">Those little talks mean the most. 💗</div></div>
+    <div class="memory"><img src="photo2.jpeg"><div class="caption">Your smile can brighten my worst day. 🌸</div></div>
+    <div class="memory"><img src="photo3.jpeg"><div class="caption">The best part of my everyday. 🌼</div></div>
+    <div class="memory"><img src="photo4.jpeg"><div class="caption">Just being with you feels like home. 🏡</div></div>
+  </div>
+  <button onclick="go(4)">Next 💕</button>
+</div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="p4" class="page cream">
+<div class="letter fade">
+  <h2>💝 Happy Birthday! 💝</h2>
+  <p>
+    On your special day, I just want you to know how incredibly amazing you are.
+    You have a heart so pure and beautiful that it touches everyone around you.
+    The way you care, the way you smile, and the way you make even little things
+    feel special is something truly rare.
+    <br><br>
+    May this year bring you endless happiness, beautiful memories, success in
+    everything you do, and all the love you deserve. Keep shining, keep smiling,
+    and keep being the wonderful person that you are!
+    <br><br>
+    <b>I am so lucky to have you in my life. 💕</b>
+  </p>
+  <button onclick="go(5)">🔐 Open The Final Surprise</button>
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section id="p5" class="page dark">
+<div id="finalCard" class="card glass fade">
+  <div id="finalLock" class="finallock" onclick="showPass('final')">🔒</div>
+  <h2 id="finalTitle">Final Surprise 💕</h2>
+  <p id="finalHint">Click the lock to see your special surprise ✨</p>
+  <div id="finalBox" class="passbox hidden">
+    <input id="finalInput" class="passinput" maxlength="4" inputmode="numeric" type="password" placeholder="PASSWORD"
+      onkeydown="if(event.key==='Enter')unlock('final')">
+    <button onclick="unlock('final')">Reveal 🔓</button>
+    <div id="finalErr" class="error"></div>
+  </div>
+  <img class="finalimg" src="photo5.jpeg" alt="Final memory">
+  <p class="special">
+    You are not just special, you are my whole world. 🌍💖<br><br>
+    Thank you for being in my life and for making every moment more beautiful.
+    I wish you a birthday as lovely and amazing as you are. Always stay happy,
+    keep smiling, and keep shining. ✨<br><br>
+    <b>Happy Birthday, My Dearest! I love you always and forever. 💕</b>
+  </p>
+  <button id="replay" class="hidden" onclick="go(1)">↻ Replay Surprise</button>
+</div>
+</section>
+
+<script>
+let popped=0;
+
+function go(n){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showPass(type){
+  const box=document.getElementById(type==='start'?'startBox':'finalBox');
+  box.classList.remove('hidden');
+  const input=document.getElementById(type==='start'?'startInput':'finalInput');
+  setTimeout(()=>input.focus(),100);
+}
+
+function unlock(type){
+  const input=document.getElementById(type==='start'?'startInput':'finalInput');
+  const err=document.getElementById(type==='start'?'startErr':'finalErr');
+  if(input.value==='2007'){
+    err.textContent='';
+    if(type==='start'){
+      document.getElementById('startBox').classList.add('hidden');
+      input.value='';
+      go(2);
+    }else{
+      document.getElementById('finalBox').classList.add('hidden');
+      input.value='';
+      document.getElementById('finalCard').classList.add('opened');
+      document.getElementById('finalLock').textContent='🔓';
+      document.getElementById('finalHint').textContent='The final memory is yours ❤️';
+      document.getElementById('finalTitle').textContent='For My Most Special Person 💕';
+      document.getElementById('replay').classList.remove('hidden');
+    }
+  }else{
+    err.textContent='❌ Wrong password. Try again.';
+    input.value='';
+    input.focus();
+  }
+}
+
+function pop(el){
+  if(el.classList.contains('popped'))return;
+  el.classList.add('popped');
+  popped++;
+  document.getElementById('count').textContent=popped+' / 4 balloons popped';
+  if(popped===4){
+    document.getElementById('count').textContent='🎉 All balloons popped! 🎉';
+    document.getElementById('next2').classList.remove('hidden');
+  }
+}
+</script>
+</body>
+</html>
